@@ -1,9 +1,9 @@
 POST http://localhost:8090/shop/buy
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzY1MDI5ODYsInVzZXJuYW1lIjoibWFtYWQifQ.ribnIRyQ-JA7xQxT-EXOFkjsBVKxBFepVVO-mGSu41o
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzY1MjM4MDUsInVzZXJuYW1lIjoiYWxhcm5pbmphZCJ9.LeB0EXiFBWnZu6PH3DNBWpOzM6-IXP7kDhajKgti6WQ
 
 {
-    "seller_username": "alarninjad",
-    "material_name": "water",
+    "seller_username": "admin",
+    "material_name": "dirt",
     "number": 2,
-    "price": 6
+    "price": 5
 }
