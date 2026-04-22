@@ -1,8 +1,8 @@
 POST http://localhost:8090/shop
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzY1MDI1MTksInVzZXJuYW1lIjoiYWxhcm5pbmphZCJ9._FlFFsbJM50eQhD1anFNmD5PdM4k0NrlEpIFbw7mMWc
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzY2Njk5MzYsInVzZXJuYW1lIjoibWFtYWQifQ.r0ajAt3ytT49IDmsBUe-EomJrM3y5SF4YjdpxCHIuzk
 
 {
-    "material_name": "water",
+    "material_name": "dirt",
     "number": 1,
-    "price": 6
+    "price": 9
 }
