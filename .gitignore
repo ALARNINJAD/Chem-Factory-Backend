@@ -2,3 +2,4 @@
 *.db
 skills-lock.json
 /tmp
+/graphify-out
