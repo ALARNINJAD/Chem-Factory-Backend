@@ -1,13 +1,13 @@
 package main
 
 import (
-	"chem-factory/internal/database/sqlite"
+	"chem-factory/utils/sqlite"
 	authBootstrap "chem-factory/internal/modules/auth/bootstrap"
 	inventoryBootstrap "chem-factory/internal/modules/inventory/bootstrap"
 	marketBootstrap "chem-factory/internal/modules/market/bootstrap"
 	mixerBootstrap "chem-factory/internal/modules/mixer/bootstrap"
 	userBootstrap "chem-factory/internal/modules/user/bootstrap"
-	routesHTTP "chem-factory/internal/routes/http"
+	routesHTTP "chem-factory/internal/gateway/http"
 	"chem-factory/pkg/constants"
 	jwtManager "chem-factory/pkg/jwt"
 	"fmt"
@@ -21,7 +21,7 @@ func main() {
 
 	log.Println("Loading .env")
 	if err := godotenv.Load(); err != nil {
-		log.Fatal(err)
+		log.Printf("No .env file found, relying on environment: %v", err)
 	}
 
 	port := os.Getenv("PORT")

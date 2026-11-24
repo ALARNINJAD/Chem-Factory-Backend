@@ -1,9 +1,9 @@
 package sqlite
 
 import (
-	database "chem-factory/internal/database/sqlite"
 	"chem-factory/internal/domain"
 	"chem-factory/pkg/reedam"
+	database "chem-factory/utils/sqlite"
 	"context"
 	"errors"
 	"gorm.io/gorm"

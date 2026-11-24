@@ -3,7 +3,7 @@ package handler
 import (
 	"chem-factory/internal/modules/auth/adapter/http/dto"
 	"chem-factory/internal/modules/auth/core/port"
-	"chem-factory/internal/routes/http/middleware"
+	"chem-factory/internal/gateway/http/middleware"
 	"chem-factory/pkg/reedam"
 	"net/http"
 

@@ -1,7 +1,7 @@
 package sqlite
 
 import (
-	database "chem-factory/internal/database/sqlite"
+	database "chem-factory/utils/sqlite"
 	"chem-factory/internal/domain"
 	"chem-factory/pkg/reedam"
 	"context"

@@ -1,7 +1,7 @@
 package main
 
 import (
-	"chem-factory/internal/database/sqlite"
+	"chem-factory/utils/sqlite"
 	"chem-factory/internal/domain"
 	marketsqlite "chem-factory/internal/modules/market/adapter/sqlite"
 	materialsqlite "chem-factory/internal/modules/material/adapter/sqlite"

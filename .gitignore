@@ -1,3 +1,4 @@
 *.env
 *.db
 skills-lock.json
+/tmp

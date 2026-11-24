@@ -1,7 +1,7 @@
 package bootstrap
 
 import (
-	database "chem-factory/internal/database/sqlite"
+	database "chem-factory/utils/sqlite"
 	inventorySQLite "chem-factory/internal/modules/inventory/adapter/sqlite"
 	materialSQLite "chem-factory/internal/modules/material/adapter/sqlite"
 	"chem-factory/internal/modules/mixer/adapter/http/handler"

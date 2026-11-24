@@ -6,7 +6,7 @@ import (
 	marketBootstrap "chem-factory/internal/modules/market/bootstrap"
 	mixerBootstrap "chem-factory/internal/modules/mixer/bootstrap"
 	userBootstrap "chem-factory/internal/modules/user/bootstrap"
-	"chem-factory/internal/routes/http/middleware"
+	"chem-factory/internal/gateway/http/middleware"
 	"log"
 
 	"github.com/gin-gonic/gin"
