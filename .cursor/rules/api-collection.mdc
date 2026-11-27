@@ -1,0 +1,16 @@
+---
+description: Keep Bruno api-collection in sync with API changes
+alwaysApply: true
+---
+
+# Bruno API collection
+
+HTTP API requests live in `api-collection/` as a Bruno OpenCollection (see `opencollection.yml`, folder `folder.yml`, request `*.yml`). Pattern matches Bruno collections like OpenCollection YAML.
+
+**MANDATORY after any API change** (new/changed/removed route, method, path, auth, request/response body, or query params in handlers, routers, DTOs, or middleware that affect the public HTTP surface):
+1. Update the matching request under `api-collection/` in the same change.
+2. Add a new folder/request YAML for new endpoints; delete or rename for removed ones.
+3. Keep `{{base_url}}` and `{{access_token}}` (or other collection vars) — do not hardcode host/token.
+4. Do not leave the collection stale; a PR that changes the API without updating `api-collection/` is incomplete.
+
+Do not invent endpoints that are not in the code. Prefer the existing folder layout (`auth`, `user`, `inventory`, `market`, `mixer`).

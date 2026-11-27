@@ -1,0 +1,7 @@
+info:
+  name: market
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

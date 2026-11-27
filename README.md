@@ -67,7 +67,7 @@ The API is now running at `http://localhost:8090`.
 curl http://localhost:8090/api/mixer
 ```
 
-Or open the examples in [api-examples/](api-examples/) using your favorite HTTP client (VS Code REST Client, HTTP Indicator, etc.).
+Or open [api-collection/](api-collection/) in [Bruno](https://www.usebruno.com/) (OpenCollection YAML).
 
 ## Configuration
 
@@ -147,7 +147,7 @@ pkg/
   reedam/       Error/HTTP re-export helpers
 utils/
   sqlite/       SQLite connection setup
-api-examples/   Ready-to-use .http request files (VS Code REST Client)
+api-collection/ Bruno OpenCollection (auth, user, inventory, market, mixer)
 docs/           Additional documentation
 ```
 
@@ -161,7 +161,7 @@ docs/           Additional documentation
 
   See [.air.toml](.air.toml) for configuration.
 
-- **API examples**: Each folder in [api-examples/](api-examples/) contains `.http` files you can open and send directly from VS Code or similar tools.
+- **API collection**: [api-collection/](api-collection/) is a Bruno OpenCollection. Open it in Bruno to exercise endpoints; keep it updated when the HTTP API changes.
 
 ## License
 

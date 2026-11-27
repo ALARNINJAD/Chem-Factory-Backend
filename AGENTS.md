@@ -11,3 +11,15 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Bruno API collection
+
+HTTP API requests live in `api-collection/` as a Bruno OpenCollection (`opencollection.yml`, per-folder `folder.yml`, request `*.yml`).
+
+**MANDATORY after any API change** (new/changed/removed route, method, path, auth, request/response body, or query params in handlers, routers, DTOs, or middleware that affect the public HTTP surface):
+1. Update the matching request under `api-collection/` in the same change.
+2. Add a new folder/request YAML for new endpoints; delete or rename for removed ones.
+3. Keep `{{base_url}}` and `{{access_token}}` (or other collection vars) — do not hardcode host/token.
+4. Do not leave the collection stale; a PR that changes the API without updating `api-collection/` is incomplete.
+
+Do not invent endpoints that are not in the code. Prefer the existing folder layout (`auth`, `user`, `inventory`, `market`, `mixer`).
