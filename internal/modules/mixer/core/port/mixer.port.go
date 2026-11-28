@@ -1,37 +1,40 @@
 package port
 
 import (
-	"chem-factory/internal/domain"
+	inventorydomain "chem-factory/internal/modules/inventory/domain"
+	materialdomain "chem-factory/internal/modules/material/domain"
 	"chem-factory/internal/modules/mixer/adapter/http/dto"
+	mixdomain "chem-factory/internal/modules/mixer/domain"
+	userdomain "chem-factory/internal/modules/user/domain"
 	"context"
 )
 
 type MixerRepository interface {
-	FindByID(ctx context.Context, id uint) (domain.Mix, error)
-	Add(ctx context.Context, mixer domain.Mix) error
+	FindByID(ctx context.Context, id uint) (mixdomain.Mix, error)
+	Add(ctx context.Context, mixer mixdomain.Mix) error
 	DeleteByID(ctx context.Context, id uint) error
-	GetByUserID(ctx context.Context, userID uint) ([]domain.Mix, error)
-	FindByUserIDIngrID(ctx context.Context, userID, firstID, secID uint) (domain.Mix, error)
+	GetByUserID(ctx context.Context, userID uint) ([]mixdomain.Mix, error)
+	FindByUserIDIngrID(ctx context.Context, userID, firstID, secID uint) (mixdomain.Mix, error)
 }
 
 type UserRepository interface {
 	FindUsernameByID(ctx context.Context, id uint) (string, error)
-	UpdateLevelXPByID(ctx context.Context, user domain.User) error
-	FindByID(ctx context.Context, id uint) (domain.User, error)
+	UpdateLevelXPByID(ctx context.Context, user userdomain.User) error
+	FindByID(ctx context.Context, id uint) (userdomain.User, error)
 }
 
 type MaterialRepository interface {
 	FindNameByID(ctx context.Context, id uint) (string, error)
-	FindByIngrID(ctx context.Context, firstID uint, secondID uint) (domain.Material, error)
-	Add(ctx context.Context, material domain.Material) error
+	FindByIngrID(ctx context.Context, firstID uint, secondID uint) (materialdomain.Material, error)
+	Add(ctx context.Context, material materialdomain.Material) error
 }
 
 type InventoryRepository interface {
 	IncreaseByID(ctx context.Context, id uint, amount int) error
 	ReduceByID(ctx context.Context, id uint, amount int) error
-	Add(ctx context.Context, inventory domain.Inventory) error
+	Add(ctx context.Context, inventory inventorydomain.Inventory) error
 	DeleteByID(ctx context.Context, id uint) error
-	FindByUserIDmatID(ctx context.Context, userID, materialID uint) (domain.Inventory, error)
+	FindByUserIDmatID(ctx context.Context, userID, materialID uint) (inventorydomain.Inventory, error)
 }
 
 type Transactor interface {

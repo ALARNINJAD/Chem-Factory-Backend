@@ -1,8 +1,8 @@
 package port
 
 import (
-	"chem-factory/internal/domain"
 	"chem-factory/internal/modules/auth/adapter/http/dto"
+	"chem-factory/internal/modules/user/domain"
 	"context"
 )
 

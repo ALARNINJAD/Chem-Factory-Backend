@@ -1,9 +1,12 @@
 package usecase
 
 import (
-	"chem-factory/internal/domain"
+	inventorydomain "chem-factory/internal/modules/inventory/domain"
+	materialdomain "chem-factory/internal/modules/material/domain"
 	"chem-factory/internal/modules/mixer/adapter/http/dto"
 	"chem-factory/internal/modules/mixer/core/port"
+	mixdomain "chem-factory/internal/modules/mixer/domain"
+	userdomain "chem-factory/internal/modules/user/domain"
 	"chem-factory/pkg/lang"
 	"chem-factory/pkg/reedam"
 	"context"
@@ -131,7 +134,7 @@ func (service *mixerUsecase) Mix(ctx context.Context, request dto.MixRequest, us
 			}
 		}
 
-		err = service.mixerRepo.Add(ctx, domain.Mix{
+		err = service.mixerRepo.Add(ctx, mixdomain.Mix{
 			UserID:             userID,
 			FirstIngredientID:  request.FirstIngredientID,
 			SecondIngredientID: request.SecondIngredientID,
@@ -148,7 +151,7 @@ func (service *mixerUsecase) Mix(ctx context.Context, request dto.MixRequest, us
 		return dto.MixResponse{}, err
 	}
 
-	var mix domain.Mix
+	var mix mixdomain.Mix
 	mix, err = service.mixerRepo.FindByUserIDIngrID(ctx, userID, request.FirstIngredientID, request.SecondIngredientID)
 	if err != nil {
 		return dto.MixResponse{}, reedam.Unexpected(err).WithLog(mix)
@@ -168,7 +171,7 @@ func (service *mixerUsecase) Check(ctx context.Context, request dto.CheckRequest
 
 	var (
 		err      error
-		mix      domain.Mix
+		mix      mixdomain.Mix
 		response dto.MixResponse
 	)
 
@@ -189,8 +192,8 @@ func (service *mixerUsecase) Pick(ctx context.Context, request dto.PickRequest, 
 
 	var (
 		err      error
-		material domain.Material
-		mix      domain.Mix
+		material materialdomain.Material
+		mix      mixdomain.Mix
 		response dto.PickResponse
 	)
 	response.IsPicked = false
@@ -223,7 +226,7 @@ func (service *mixerUsecase) Pick(ctx context.Context, request dto.PickRequest, 
 
 		inventory, _ := service.inventoryRepo.FindByUserIDmatID(ctx, userID, material.ID)
 		if inventory.ID == 0 {
-			err = service.inventoryRepo.Add(ctx, domain.Inventory{
+			err = service.inventoryRepo.Add(ctx, inventorydomain.Inventory{
 				UserID:     userID,
 				MaterialID: material.ID,
 				Amount:     mix.Amount,
@@ -262,8 +265,8 @@ func (service *mixerUsecase) Pick(ctx context.Context, request dto.PickRequest, 
 func (service *mixerUsecase) NewMaterial(ctx context.Context, request dto.NewMaterialRequest, userID uint) (dto.MixResponse, error) {
 
 	var (
-		mix      domain.Mix
-		user     domain.User
+		mix      mixdomain.Mix
+		user     userdomain.User
 		err      error
 		response dto.MixResponse
 	)
@@ -288,7 +291,7 @@ func (service *mixerUsecase) NewMaterial(ctx context.Context, request dto.NewMat
 	}
 
 	err = service.transactor.WithTx(ctx, func(ctx context.Context) error {
-		err = service.materialRepo.Add(ctx, domain.Material{
+		err = service.materialRepo.Add(ctx, materialdomain.Material{
 			UserID:             userID,
 			FirstIngredientID:  mix.FirstIngredientID,
 			SecondIngredientID: mix.SecondIngredientID,
@@ -321,7 +324,7 @@ func (service *mixerUsecase) NewMaterial(ctx context.Context, request dto.NewMat
 	return response, nil
 }
 
-func (service *mixerUsecase) mixResponse(ctx context.Context, mix domain.Mix, userID uint) (dto.MixResponse, error) {
+func (service *mixerUsecase) mixResponse(ctx context.Context, mix mixdomain.Mix, userID uint) (dto.MixResponse, error) {
 
 	if mix.UserID != userID {
 		return dto.MixResponse{}, reedam.Unexpected(errors.New("you don't have this mix")).WithLog(userID, mix.UserID)

@@ -1,9 +1,10 @@
 package usecase
 
 import (
-	"chem-factory/internal/domain"
+	inventorydomain "chem-factory/internal/modules/inventory/domain"
 	"chem-factory/internal/modules/market/adapter/http/dto"
 	"chem-factory/internal/modules/market/core/port"
+	marketdomain "chem-factory/internal/modules/market/domain"
 	o "chem-factory/pkg/dto"
 	"chem-factory/pkg/lang"
 	"chem-factory/pkg/reedam"
@@ -146,7 +147,7 @@ func (service *marketUsecase) Buy(ctx context.Context, request dto.BuyRequest, u
 
 		inventoryID, _ := service.inventoryRepo.FindIDByUserIDmatID(ctx, userID, market.MaterialID)
 		if inventoryID == 0 {
-			err := service.inventoryRepo.Add(ctx, domain.Inventory{
+			err := service.inventoryRepo.Add(ctx, inventorydomain.Inventory{
 				UserID:     userID,
 				MaterialID: market.MaterialID,
 				Amount:     request.Amount,
@@ -201,7 +202,7 @@ func (service *marketUsecase) SetForSell(ctx context.Context, request dto.SetFor
 
 		marketID, _ := service.marketRepo.FindIDByUserIDMatID(ctx, userID, request.MaterialID)
 		if marketID == 0 {
-			err = service.marketRepo.Add(ctx, domain.Market{
+			err = service.marketRepo.Add(ctx, marketdomain.Market{
 				UserID:     userID,
 				MaterialID: request.MaterialID,
 				Amount:     request.Amount,

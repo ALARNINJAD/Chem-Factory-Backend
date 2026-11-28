@@ -1,9 +1,9 @@
 package usecase
 
 import (
-	"chem-factory/internal/domain"
 	"chem-factory/internal/modules/auth/adapter/http/dto"
 	"chem-factory/internal/modules/auth/core/port"
+	"chem-factory/internal/modules/user/domain"
 	o "chem-factory/pkg/dto"
 	"chem-factory/pkg/hash"
 	"chem-factory/pkg/lang"

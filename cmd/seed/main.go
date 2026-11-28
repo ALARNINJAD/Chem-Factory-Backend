@@ -1,12 +1,13 @@
 package main
 
 import (
-	"chem-factory/utils/sqlite"
-	"chem-factory/internal/domain"
 	marketsqlite "chem-factory/internal/modules/market/adapter/sqlite"
+	marketdomain "chem-factory/internal/modules/market/domain"
 	materialsqlite "chem-factory/internal/modules/material/adapter/sqlite"
+	materialdomain "chem-factory/internal/modules/material/domain"
 	"chem-factory/pkg/lang"
 	"chem-factory/pkg/reedam"
+	"chem-factory/utils/sqlite"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -73,7 +74,7 @@ func createMaterials(ctx context.Context, db *sqlite.Database) {
 			secondID = sID
 		}
 
-		if err := repo.Add(ctx, domain.Material{
+		if err := repo.Add(ctx, materialdomain.Material{
 			Name:               m.Name,
 			Price:              m.Price,
 			MixTime:            m.MixTime,
@@ -107,7 +108,7 @@ func createShopMaterials(ctx context.Context, db *sqlite.Database) {
 			continue
 		}
 
-		if err := marketRepo.Add(ctx, domain.Market{
+		if err := marketRepo.Add(ctx, marketdomain.Market{
 			UserID:     0,
 			MaterialID: mat.ID,
 			Amount:     10,

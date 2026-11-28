@@ -1,13 +1,13 @@
 package sqlite
 
 import (
-	database "chem-factory/utils/sqlite"
-	"chem-factory/internal/domain"
+	"chem-factory/internal/modules/mixer/domain"
 	"chem-factory/pkg/reedam"
+	database "chem-factory/utils/sqlite"
 	"context"
 	"errors"
-	"time"
 	"gorm.io/gorm"
+	"time"
 )
 
 type Mix struct {
